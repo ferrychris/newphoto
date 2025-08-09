@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.recording-pulse {
+  animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.recording-pulse {
+  animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes rotate3d {
+  0% { 
+    transform: rotateY(0deg) rotateX(0deg); 
+  }
+  25% { 
+    transform: rotateY(90deg) rotateX(15deg); 
+  }
+  50% { 
+    transform: rotateY(180deg) rotateX(0deg); 
+  }
+  75% { 
+    transform: rotateY(270deg) rotateX(-15deg); 
+  }
+  100% { 
+    transform: rotateY(360deg) rotateX(0deg); 
+  }
+}
+
+@keyframes rotateRing {
+  0% { 
+    transform: rotateZ(0deg) rotateX(60deg); 
+  }
+  100% { 
+    transform: rotateZ(360deg) rotateX(60deg); 
+  }
+}
+
+/* Frame Overlay Styles for Photobooth */
+.frame-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.frame-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* Ensures full border visibility */
+  object-position: center;
+  display: block;
+}
+
+/* iPad specific optimizations */
+@media screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+  .frame-overlay img {
+    object-fit: fill; /* Keep fill for full border visibility */
+  }
+}
+
+/* Large tablet and desktop optimizations */
+@media screen and (min-width: 1024px) {
+  .frame-overlay img {
+    object-fit: fill; /* Maintain fill for full border visibility */
+  }
+}
+
+/* Ensure frame overlay works in both orientations */
+@media screen and (orientation: landscape) {
+  .frame-overlay img {
+    object-fit: fill;
+  }
+}
+
+@media screen and (orientation: portrait) {
+  .frame-overlay img {
+    object-fit: fill;
+  }
+}
